@@ -1,0 +1,19 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: synccraft-backend
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2000ms
+
+synccraft:
+  node-id: ${NODE_ID:backend-node-local}
+
+logging:
+  level:
+    root: INFO
+    com.synccraft: DEBUG

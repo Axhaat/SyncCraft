@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: synccraft-frontend
+  namespace: default
+  labels:
+    app: synccraft-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: synccraft-frontend
+  template:
+    metadata:
+      labels:
+        app: synccraft-frontend
+    spec:
+      containers:
+      - name: synccraft-frontend
+        image: synccraft-frontend:1.0.0
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: synccraft-frontend-service
+  namespace: default
+spec:
+  type: ClusterIP
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: synccraft-frontend

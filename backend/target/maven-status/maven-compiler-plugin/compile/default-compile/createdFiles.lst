@@ -1,0 +1,8 @@
+com\synccraft\config\RedisConfig.class
+com\synccraft\controller\CollaborationController.class
+com\synccraft\controller\CollaborationController$1.class
+com\synccraft\service\RedisSubscriber.class
+com\synccraft\util\NodeIdentifier.class
+com\synccraft\SyncCraftApplication.class
+com\synccraft\config\WebSocketConfig.class
+com\synccraft\config\CorsConfig.class
